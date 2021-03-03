@@ -1,6 +1,6 @@
 Background
 ==========
-TwelveDataSharp is currently aimed at supporting Twelve Data's time series and technical indicator endpoints, with new endpoints being added over time. In addition to fetching data from supported endpoints, TwelveDataSharp also features mapping logic to convert response data into more applicable data formats (i.e converting a stock price that was originally a string into a double).
+TwelveDataSharp is currently aimed at supporting Twelve Data's high demand time series and technical indicator endpoints, with new endpoints being added over time. In addition to fetching data from supported endpoints, TwelveDataSharp also features mapping logic to convert response data into more applicable data formats (i.e converting a stock price that was originally a string into a double).
 
 Response Codes and Status Messages
 ==================================
@@ -32,7 +32,7 @@ Task<TwelveDataPrice> GetRealTimePriceAsync(string symbol)
 API reference: https://twelvedata.com/docs#real-time-price
 
 ## Input
-```symbol``` - A valid symbol for an NYSE or NASDAQ listed equity (ex: AAPL, TSLA, FB)
+```symbol``` - A valid symbol for an NYSE or NASDAQ listed equity (ex: AAPL, TSLA, FB, GME)
 
 ## Output
 ```TwelveDataPrice```
@@ -101,3 +101,60 @@ Fields:
 ```double FiftyTwoWeekLowChangePercent``` - Percent change in the lowest price from the last 52 weeks of trading
 
 ```string FiftyTwoWeekRange``` - Range of consisting of the lowest price and highest price from the last 52 weeks of trading
+
+## Usage
+```csharp
+var response = await twelveDataClient.GetQuoteAsync("TSLA");
+```
+
+Time Series
+===========
+```csharp
+Task<TwelveDataTimeSeries> GetTimeSeriesAsync(string symbol, string interval = "1min")
+```
+
+API reference: https://twelvedata.com/docs#stocks
+
+## Input
+```symbol``` - A valid symbol for an NYSE or NASDAQ listed equity (ex: AAPL, TSLA, FB)
+
+```interval``` - Default interval of 1min, can be set to 1min, 5min, 15min, 30min, 45min, 1h, 2h, 4h, 1day, 1week, 1month
+
+## Output
+```TwelveDataTimeSeries```
+
+Fields:
+
+```string Symbol``` - The symbol of the security
+
+```string Name``` - The name of the company or fund
+
+```string Exchange``` - The name of the listing exchange 
+
+```string Currency``` - Currency of the quoted prices
+
+```string ExchangeTimezone``` - Time zone of the listing exchange
+
+```string Type``` - Type of the equity (stock, ETF)
+
+```List<TimeSeriesValues>``` - Time series data for the specified interval 
+
+```TimeSeriesValues```
+
+Fields:
+
+```double Open``` - Opening price for the interval
+
+```double Close``` - Closing price for the interval
+
+```double High``` - High price of the interval 
+
+```double Low``` - Low price of the interval
+
+```long Volume``` - Trading volume during the interval 
+
+## Usage
+```csharp
+var response = await twelveDataClient.GetTimeSeriesAsync("GME");
+```
+
