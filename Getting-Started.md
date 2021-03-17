@@ -15,5 +15,5 @@ ITwelveDataClient _twelveDataClient = new TwelveDataClient(twelveDataApiKey, _cl
 
 Access various Twelve Data APIs like so:
 ```csharp
-double price = await _twelveDataClient.GetRealTimePriceAsync("AAPL");
+double price = await _twelveDataClient.GetRealTimePriceAsync("AAPL")?.Price;
 ```
